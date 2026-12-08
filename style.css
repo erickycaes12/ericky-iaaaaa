@@ -1,0 +1,188 @@
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+:root {
+    --cor-fundo: #20588a;
+    --cor-principal: #1a4670;
+    --cor-secundaria: #133c5e;
+    --cor-destaque: #74a1a9;
+    --cor-destaque-hover: #9bd5df;
+    --cor-texto: #D7F9FF;
+    --cor-preto: #24537c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--cor-texto);
+    background: radial-gradient(
+        circle at top,
+        #3b85aa 0%,
+        var(--cor-fundo) 55%
+    );
+}
+
+/* =========================
+   CAIXA PRINCIPAL
+========================= */
+
+.caixa-principal {
+    width: 100%;
+    max-width: 750px;
+    padding: 35px;
+    background-color: var(--cor-principal);
+    border: 1px solid var(--cor-secundaria);
+    border-radius: 20px;
+    box-shadow:
+        0 15px 40px rgba(39, 60, 99, 0.5),
+        0 0 30px rgba(116, 161, 169, 0.08);
+}
+
+/* =========================
+   TÍTULO
+========================= */
+
+h1 {
+    margin-bottom: 30px;
+    color: var(--cor-destaque);
+    text-align: center;
+    font-size: 2.2rem;
+    text-shadow: 0 0 15px rgba(116, 161, 169, 0.35);
+}
+
+/* =========================
+   PERGUNTAS
+========================= */
+
+.caixa-perguntas {
+    min-height: 130px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 25px;
+    background-color: var(--cor-secundaria);
+    border-radius: 12px;
+    color: var(--cor-texto);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* =========================
+   ALTERNATIVAS
+========================= */
+
+.caixa-alternativas {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+.caixa-alternativas button {
+    width: 100%;
+    padding: 17px 20px;
+    background-color: transparent;
+    border: 2px solid var(--cor-destaque);
+    border-radius: 10px;
+    color: var(--cor-texto);
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background-color 0.25s,
+        color 0.25s,
+        transform 0.2s,
+        box-shadow 0.25s;
+}
+
+.caixa-alternativas button:hover {
+    background-color: var(--cor-destaque);
+    color: var(--cor-preto);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(65, 91, 95, 0.25);
+}
+
+.caixa-alternativas button:active {
+    transform: translateY(0);
+}
+
+/* =========================
+   RESULTADO
+========================= */
+
+.caixa-resultado {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    background-color: var(--cor-secundaria);
+    border: 1px solid var(--cor-destaque);
+    border-radius: 12px;
+    line-height: 1.6;
+}
+
+.texto-resultado h2 {
+    margin-bottom: 15px;
+    color: var(--cor-destaque);
+    text-align: center;
+}
+
+.texto-resultado h3 {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    color: var(--cor-destaque-hover);
+}
+
+.texto-resultado p {
+    margin-bottom: 12px;
+}
+
+.texto-resultado strong {
+    color: var(--cor-destaque-hover);
+}
+
+/* =========================
+   CELULAR
+========================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .caixa-principal {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    .caixa-perguntas {
+        padding: 18px;
+        font-size: 1rem;
+    }
+
+    .caixa-alternativas button {
+        padding: 15px;
+        font-size: 0.95rem;
+    }
+
+    .caixa-resultado {
+        padding: 18px;
+    }
+}
